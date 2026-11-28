@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: #090d19;
+  color: #f5f3ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+::selection { background: rgba(139,92,246,.35); }
+.stumzy-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.stumzy-scrollbar::-webkit-scrollbar-thumb { background: rgba(148,163,184,.22); border-radius: 20px; }
+.glass { background: rgba(17,24,42,.78); backdrop-filter: blur(18px); }
+.soft-grid {
+  background-image: radial-gradient(rgba(167,139,250,.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
