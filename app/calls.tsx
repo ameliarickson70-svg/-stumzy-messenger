@@ -623,9 +623,9 @@ export default function Calls({
       await insertSignal(call.id, person.id, "offer", peer.localDescription);
 
       callTimerRef.current = setTimeout(async () => {
-        const latest = activeCallRef.current;
+        const latest = activeCallRef.current as ActiveCall | null;
 
-        if (latest?.id === call.id && latest.status === "ringing") {
+        if (latest && latest.id === call.id && latest.status === "ringing") {
           await supabase.from("calls").update({
             status: "missed",
             ended_at: new Date().toISOString()
@@ -640,7 +640,7 @@ export default function Calls({
     } catch (error) {
       console.error("Could not start call:", error);
 
-      const active = activeCallRef.current;
+      const active = activeCallRef.current as ActiveCall | null;
 
       if (active) {
         await supabase.from("calls").update({
