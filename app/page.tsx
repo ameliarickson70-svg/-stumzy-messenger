@@ -643,7 +643,6 @@ export default function Home() {
           <button
             type="button"
             aria-label="Close navigation menu"
-            onPointerDown={(event) => { event.preventDefault(); setMobileNav(false); }}
             onClick={() => setMobileNav(false)}
             className="fixed inset-0 z-[49] bg-black/55 lg:hidden"
           />
@@ -666,9 +665,8 @@ export default function Home() {
               aria-label="Close navigation menu"
               aria-controls="stumzy-mobile-navigation"
               aria-expanded={mobileNav}
-              onPointerDown={(event) => { event.preventDefault(); setMobileNav(false); }}
-            onClick={() => setMobileNav(false)}
-              className="ml-auto flex h-12 w-12 shrink-0 touch-manipulation items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 active:bg-white/15 lg:hidden"
+              onClick={() => setMobileNav(false)}
+              className="ml-auto flex h-12 w-12 shrink-0 touch-manipulation select-none items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 active:bg-white/15 lg:hidden"
             >
               <X size={24} strokeWidth={2.5}/>
             </button>
@@ -896,9 +894,8 @@ export default function Home() {
                   aria-label="Open navigation menu"
                   aria-controls="stumzy-mobile-navigation"
                   aria-expanded={mobileNav}
-                  onPointerDown={(event) => { event.preventDefault(); setMobileNav(true); }}
                   onClick={() => setMobileNav(true)}
-                  className={`touch-manipulation rounded-xl p-2 lg:hidden ${muted}`}
+                  className={`touch-manipulation select-none rounded-xl p-2 lg:hidden ${muted}`}
                 >
                   <Menu size={19}/>
                 </button>
