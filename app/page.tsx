@@ -615,6 +615,17 @@ export default function Home() {
     setNotice("");
   };
 
+  useEffect(() => {
+    if (!mobileNav) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileNav(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileNav]);
+
   const signOut = async () => {
     await supabase.auth.signOut();
     window.location.href = "/login";
@@ -628,7 +639,19 @@ export default function Home() {
   return (
     <main className={`h-screen min-h-[650px] overflow-hidden ${shell}`}>
       <div className="flex h-full">
-        <aside className={`fixed inset-y-0 left-0 z-40 flex w-[250px] flex-col border-r p-5 transition-transform md:static md:w-[82px] md:translate-x-0 md:items-center md:px-3 ${panel} ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}>
+        {mobileNav && (
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setMobileNav(false)}
+            className="fixed inset-0 z-[49] bg-black/55 md:hidden"
+          />
+        )}
+
+        <aside
+          id="stumzy-mobile-navigation"
+          className={`fixed inset-y-0 left-0 z-[50] flex h-dvh max-h-dvh w-[min(85vw,320px)] flex-col overflow-y-auto overscroll-contain border-r p-5 touch-pan-y transition-transform duration-300 md:static md:z-auto md:h-auto md:max-h-none md:w-[82px] md:translate-x-0 md:items-center md:overflow-visible md:px-3 ${panel} ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}
+        >
           <div className="mb-9 flex w-full items-center gap-3 md:justify-center">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-xl font-black text-white shadow-xl shadow-violet-900/30">
               S
@@ -637,8 +660,15 @@ export default function Home() {
               <p className="text-xs font-black tracking-[.2em] text-violet-400">STUMZY</p>
               <p className={`text-[10px] ${muted}`}>Your world, connected</p>
             </div>
-            <button className="ml-auto md:hidden" onClick={() => setMobileNav(false)}>
-              <X size={19}/>
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              aria-controls="stumzy-mobile-navigation"
+              aria-expanded={mobileNav}
+              onClick={() => setMobileNav(false)}
+              className="ml-auto flex h-12 w-12 shrink-0 touch-manipulation items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 active:bg-white/15 md:hidden"
+            >
+              <X size={24} strokeWidth={2.5}/>
             </button>
           </div>
 
