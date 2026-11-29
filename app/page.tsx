@@ -643,20 +643,21 @@ export default function Home() {
           <button
             type="button"
             aria-label="Close navigation menu"
+            onPointerDown={(event) => { event.preventDefault(); setMobileNav(false); }}
             onClick={() => setMobileNav(false)}
-            className="fixed inset-0 z-[49] bg-black/55 md:hidden"
+            className="fixed inset-0 z-[49] bg-black/55 lg:hidden"
           />
         )}
 
         <aside
           id="stumzy-mobile-navigation"
-          className={`fixed inset-y-0 left-0 z-[50] flex h-dvh max-h-dvh w-[min(85vw,320px)] flex-col overflow-y-auto overscroll-contain border-r p-5 touch-pan-y transition-transform duration-300 md:static md:z-auto md:h-auto md:max-h-none md:w-[82px] md:translate-x-0 md:items-center md:overflow-visible md:px-3 ${panel} ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}
+          className={`fixed inset-y-0 left-0 z-[50] flex h-dvh max-h-dvh w-[min(85vw,320px)] flex-col overflow-y-auto overscroll-contain border-r p-5 touch-pan-y transition-transform duration-300 lg:static lg:z-auto lg:h-auto lg:max-h-none lg:w-[82px] lg:translate-x-0 lg:items-center lg:overflow-visible lg:px-3 ${panel} ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}
         >
-          <div className="mb-9 flex w-full items-center gap-3 md:justify-center">
+          <div className="mb-9 flex w-full items-center gap-3 lg:justify-center">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-xl font-black text-white shadow-xl shadow-violet-900/30">
               S
             </div>
-            <div className="md:hidden">
+            <div className="lg:hidden">
               <p className="text-xs font-black tracking-[.2em] text-violet-400">STUMZY</p>
               <p className={`text-[10px] ${muted}`}>Your world, connected</p>
             </div>
@@ -665,8 +666,9 @@ export default function Home() {
               aria-label="Close navigation menu"
               aria-controls="stumzy-mobile-navigation"
               aria-expanded={mobileNav}
-              onClick={() => setMobileNav(false)}
-              className="ml-auto flex h-12 w-12 shrink-0 touch-manipulation items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 active:bg-white/15 md:hidden"
+              onPointerDown={(event) => { event.preventDefault(); setMobileNav(false); }}
+            onClick={() => setMobileNav(false)}
+              className="ml-auto flex h-12 w-12 shrink-0 touch-manipulation items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 active:bg-white/15 lg:hidden"
             >
               <X size={24} strokeWidth={2.5}/>
             </button>
@@ -682,12 +684,12 @@ export default function Home() {
                   key={item.label}
                   onClick={() => changeSection(item.label)}
                   title={item.label}
-                  className={`group flex h-11 items-center gap-3 rounded-2xl px-3 text-left transition md:w-12 md:justify-center md:px-0 ${active ? "bg-violet-500/15 text-violet-300 ring-1 ring-violet-400/15" : `${muted} hover:bg-violet-500/[.08] hover:text-violet-300`}`}
+                  className={`group flex h-11 items-center gap-3 rounded-2xl px-3 text-left transition lg:w-12 lg:justify-center lg:px-0 ${active ? "bg-violet-500/15 text-violet-300 ring-1 ring-violet-400/15" : `${muted} hover:bg-violet-500/[.08] hover:text-violet-300`}`}
                 >
                   <Icon size={19}/>
-                  <span className="text-xs font-semibold md:hidden">{item.label}</span>
+                  <span className="text-xs font-semibold lg:hidden">{item.label}</span>
                   {item.note && (
-                    <span className="ml-auto rounded-full bg-violet-500/15 px-2 py-1 text-[8px] font-bold text-violet-300 md:hidden">
+                    <span className="ml-auto rounded-full bg-violet-500/15 px-2 py-1 text-[8px] font-bold text-violet-300 lg:hidden">
                       {item.note}
                     </span>
                   )}
@@ -697,13 +699,13 @@ export default function Home() {
           </nav>
 
           <div className="mt-4 flex w-full flex-col gap-2">
-            <a href="/report" title="Report an account" className={`flex h-10 items-center gap-3 rounded-xl px-3 text-xs font-semibold transition md:w-12 md:justify-center md:px-0 ${muted} hover:bg-violet-500/10 hover:text-violet-300`}>
+            <a href="/report" title="Report an account" className={`flex h-10 items-center gap-3 rounded-xl px-3 text-xs font-semibold transition lg:w-12 lg:justify-center lg:px-0 ${muted} hover:bg-violet-500/10 hover:text-violet-300`}>
               <ShieldCheck size={18}/>
-              <span className="md:hidden">Report an account</span>
+              <span className="lg:hidden">Report an account</span>
             </a>
-            <a href="/appeal" title="Account review" className={`flex h-10 items-center gap-3 rounded-xl px-3 text-xs font-semibold transition md:w-12 md:justify-center md:px-0 ${muted} hover:bg-violet-500/10 hover:text-violet-300`}>
+            <a href="/appeal" title="Account review" className={`flex h-10 items-center gap-3 rounded-xl px-3 text-xs font-semibold transition lg:w-12 lg:justify-center lg:px-0 ${muted} hover:bg-violet-500/10 hover:text-violet-300`}>
               <CircleHelp size={18}/>
-              <span className="md:hidden">Account review</span>
+              <span className="lg:hidden">Account review</span>
             </a>
           </div>
 
@@ -889,7 +891,15 @@ export default function Home() {
           <div className="flex min-w-0 flex-1 flex-col">
             <header className={`flex h-[76px] shrink-0 items-center justify-between border-b px-4 md:px-7 ${dark ? "border-white/[.07]" : "border-[#e8e4f1]"}`}>
               <div className="flex items-center gap-3">
-                <button onClick={() => setMobileNav(true)} className={`rounded-xl p-2 lg:hidden ${muted}`}>
+                <button
+                  type="button"
+                  aria-label="Open navigation menu"
+                  aria-controls="stumzy-mobile-navigation"
+                  aria-expanded={mobileNav}
+                  onPointerDown={(event) => { event.preventDefault(); setMobileNav(true); }}
+                  onClick={() => setMobileNav(true)}
+                  className={`touch-manipulation rounded-xl p-2 lg:hidden ${muted}`}
+                >
                   <Menu size={19}/>
                 </button>
                 <div>
